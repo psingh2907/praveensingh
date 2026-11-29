@@ -28,6 +28,9 @@ const TAGS = {
   "bareship-architecture-eslint-enforces": ["reactnative", "architecture", "eslint", "javascript"],
   "bareship-supply-chain-pnpm": ["reactnative", "security", "npm", "opensource"],
   "bareship-offline-photo-uploads": ["reactnative", "mobile", "offline", "opensource"],
+  "reanimated-js-thread-ui-thread": ["reactnative", "javascript", "performance", "mobile"],
+  "react-native-lists-scrollview-flatlist-flashlist": ["reactnative", "performance", "javascript", "mobile"],
+  "flashlist-checklist-scroll-jank": ["reactnative", "performance", "mobile", "javascript"],
 };
 
 // Posts that belong to a dev.to series (shown as a box linking the parts).
@@ -36,6 +39,8 @@ const SERIES = {
   "bareship-architecture-eslint-enforces": "Building Bareship",
   "bareship-supply-chain-pnpm": "Building Bareship",
   "bareship-offline-photo-uploads": "Building Bareship",
+  "reanimated-js-thread-ui-thread": "React Native performance, live",
+  "react-native-lists-scrollview-flatlist-flashlist": "React Native performance, live",
 };
 
 const readState = () => (fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, "utf8")) : {});
@@ -65,11 +70,23 @@ async function livePosts() {
 
 // Only prose is rewritten; fenced code blocks pass through, minus their file titles.
 function convertProse(prose, url) {
-  // The site's diagram components have no Markdown form: point to the original.
-  return prose.replace(/^<([A-Z]\w*)\b[\s\S]*?\/>$/gm, (tag) => {
-    const label = tag.match(/label="([^"]*)"/)?.[1] ?? "Diagram";
-    return `> **Diagram: ${label}.** [See it on the original post](${url}).`;
-  });
+  return (
+    prose
+      // The site's diagram components have no Markdown form: point to the original.
+      // Live demos (<ThreadsFigure />, <ListFigure />…) become a screenshot,
+      // public/blog/<slug>/demo.jpg, and a link to try the real thing.
+      .replace(/^<([A-Z]\w*)\b[\s\S]*?\/>$/gm, (tag, name) => {
+        if (name.endsWith("Figure")) {
+          const caption = (tag.match(/caption="([^"]*)"/)?.[1] ?? "").replace(/^Live on this page\.\s*/, "");
+          return `![Screenshot of the live demo. ${caption}](${url}/demo.jpg)\n\n> **Live demo:** this one runs in your browser, so here it's a screenshot. [Try it on the original post](${url}).`;
+        }
+        const label = tag.match(/label="([^"]*)"/)?.[1] ?? "Diagram";
+        return `> **Diagram: ${label}.** [See it on the original post](${url}).`;
+      })
+      // Text that points at the demo on the page.
+      .replace(/\b(in|In) the demo below\b/g, (_, word) => `${word} the live demo on the original post`)
+      .replace(/\bthe demo below\b/g, "the live demo on the original post")
+  );
 }
 
 function convertFence(fence) {
