@@ -31,6 +31,7 @@ const TAGS = {
   "reanimated-js-thread-ui-thread": ["reactnative", "javascript", "performance", "mobile"],
   "react-native-lists-scrollview-flatlist-flashlist": ["reactnative", "performance", "javascript", "mobile"],
   "flashlist-checklist-scroll-jank": ["reactnative", "performance", "mobile", "javascript"],
+  "apple-foundation-models-ios-27-simulator": ["reactnative", "ios", "ai", "mobile"],
 };
 
 // Posts that belong to a dev.to series (shown as a box linking the parts).
