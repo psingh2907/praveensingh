@@ -53,17 +53,18 @@ export function InstallCommands({ lines, className = "" }: { lines: string[]; cl
 
 export function OpenSourceLinks({ project }: { project: OpenSource }) {
   const links = [
-    { label: "GitHub", href: project.repo, Icon: GithubLogo },
+    { label: "GitHub", name: `GitHub repository for ${project.repo.split("/").pop()}`, href: project.repo, Icon: GithubLogo },
     ...(project.npm ? [{ label: "npm", href: project.npm, Icon: Package }] : []),
     ...(project.docs ? [{ label: "Docs", href: project.docs, Icon: BookOpenText }] : []),
     ...(project.directory ? [{ label: "React Native Directory", href: project.directory, Icon: ListMagnifyingGlass }] : []),
   ];
   return (
     <ul className="flex flex-wrap gap-2">
-      {links.map(({ label, href, Icon }) => (
+      {links.map(({ label, name, href, Icon }: { label: string; name?: string; href: string; Icon: typeof GithubLogo }) => (
         <li key={label}>
           <a
             href={href}
+            aria-label={name}
             className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface px-3 py-1.5 text-sm font-medium text-accent transition-colors hover:bg-accent-soft"
           >
             <Icon size={16} aria-hidden />

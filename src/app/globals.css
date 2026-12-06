@@ -244,7 +244,7 @@ body {
     transition: transform 0.5s cubic-bezier(0.34, 2.2, 0.5, 1);
   }
 
-  button.light:active:not(:disabled) {
+  button:active:not(:disabled) > .light {
     transform: scale(0.78);
     transition: transform 0.1s ease-out;
   }
@@ -256,13 +256,13 @@ body {
   /* Grey: every light in an inactive window, and a green button that can't
      go full screen here. */
   .window[data-active="false"] .lights:not(:hover, :focus-within) .light,
-  .light:disabled {
+  :disabled > .light {
     --light: #d4d4d8;
   }
 
   @media (prefers-color-scheme: dark) {
     .window[data-active="false"] .lights:not(:hover, :focus-within) .light,
-    .light:disabled {
+    :disabled > .light {
       --light: #4a4a4e;
     }
   }
@@ -290,7 +290,7 @@ body {
 
   @media (prefers-reduced-motion: reduce) {
     .light,
-    button.light:active:not(:disabled) {
+    button:active:not(:disabled) > .light {
       transform: none;
       transition: none;
     }

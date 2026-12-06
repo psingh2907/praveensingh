@@ -159,6 +159,7 @@ export function BookingFrame({
   return (
     <div
       ref={ref}
+      role="region"
       aria-label={`Book a ${event.minutes}-minute call with ${site.name}`}
       className={`relative ${className}`}
     />

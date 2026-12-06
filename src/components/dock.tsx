@@ -31,6 +31,8 @@ import { site } from "@/content";
 type App = {
   href: string;
   label: string;
+  /** Screen-reader name when the label alone would match a different link. */
+  ariaLabel?: string;
   Icon: Icon;
   tile: string;
   /** Light tile: the glyph gets a softer shadow. */
@@ -46,7 +48,7 @@ type App = {
 const apps: App[] = [
   { href: "#top", section: "top", label: "Home", Icon: House, tile: "from-[#f2f2f7] to-[#c7c7cc] text-[#1d1d1f]", light: true, wideOnly: true },
   { href: "#work", section: "work", label: "Work", Icon: AppWindow, tile: "from-[#8e8cff] to-[#4b47e6] text-white" },
-  { href: "#experience", section: "experience", label: "Résumé", Icon: FilePdf, tile: "from-[#ff6961] to-[#d70015] text-white", art: "paper", wideOnly: true },
+  { href: "#experience", section: "experience", label: "Résumé", ariaLabel: "Résumé PDF, in the Experience window", Icon: FilePdf, tile: "from-[#ff6961] to-[#d70015] text-white", art: "paper", wideOnly: true },
   { href: "#tools", section: "tools", label: "Tools", Icon: Wrench, tile: "from-[#98989d] to-[#48484a] text-white" },
   { href: "#terminal", section: "terminal", label: "Terminal", Icon: TerminalWindow, tile: "from-[#48484c] to-[#141416] text-[#5af78e]", art: "terminal" },
   { href: "#process", section: "process", label: "Process", Icon: ListChecks, tile: "from-white to-[#e5e5ea] text-[#ff9500]", light: true },
@@ -70,7 +72,7 @@ const BASE = 52;
 function TileArt({ art }: { art: NonNullable<App["art"]> }) {
   if (art === "terminal") {
     return (
-      <span className="absolute inset-[15%] rounded-[16%] bg-[#0a0a0c] p-[11%] shadow-[inset_0_1px_3px_rgb(0_0_0/0.8)] ring-1 ring-white/10">
+      <span aria-hidden className="absolute inset-[15%] rounded-[16%] bg-[#0a0a0c] p-[11%] shadow-[inset_0_1px_3px_rgb(0_0_0/0.8)] ring-1 ring-white/10">
         <span className="block font-mono text-[30cqw] font-bold leading-none text-[#5af78e] [text-shadow:0_0_4cqw_rgb(90_247_142/0.7)]">
           &gt;_
         </span>
@@ -81,7 +83,7 @@ function TileArt({ art }: { art: NonNullable<App["art"]> }) {
   // tile both ways, so it stays at 45° on a sheet that isn't square.
   return (
     <>
-      <span className="absolute left-[24%] top-[15%] flex h-[70%] w-[52%] flex-col gap-[7%] bg-white px-[11%] pt-[26%] shadow-[0_2px_4px_rgb(0_0_0/0.3)] [clip-path:polygon(0_0,72%_0,100%_20.7%,100%_100%,0_100%)]">
+      <span aria-hidden className="absolute left-[24%] top-[15%] flex h-[70%] w-[52%] flex-col gap-[7%] bg-white px-[11%] pt-[26%] shadow-[0_2px_4px_rgb(0_0_0/0.3)] [clip-path:polygon(0_0,72%_0,100%_20.7%,100%_100%,0_100%)]">
         <span className="h-[5%] w-full rounded-full bg-black/15" />
         <span className="h-[5%] w-[80%] rounded-full bg-black/15" />
         <span className="h-[5%] w-full rounded-full bg-black/15" />
@@ -144,7 +146,7 @@ function DockIcon({ app, mouseX, running, className = "" }: DockIconProps) {
         <motion.a
           ref={ref}
           href={app.href}
-          aria-label={app.label}
+          aria-label={app.ariaLabel ?? app.label}
           aria-current={running ? "true" : undefined}
           {...(app.external ? { target: "_blank", rel: "noreferrer" } : {})}
           onClick={() => {

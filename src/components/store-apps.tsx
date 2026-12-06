@@ -106,13 +106,13 @@ export function StoreList({ apps, active, onSelect }: ListProps) {
 
           const stores = [
             app.ios && (
-              <a key="ios" href={app.ios} target="_blank" rel="noreferrer" className={platform === "ios" ? primary : quiet}>
+              <a key="ios" href={app.ios} target="_blank" rel="noreferrer" aria-label={`${app.name} on the App Store`} className={platform === "ios" ? primary : quiet}>
                 <AppleLogo size={14} weight="fill" aria-hidden />
                 App Store
               </a>
             ),
             app.android && (
-              <a key="android" href={app.android} target="_blank" rel="noreferrer" className={platform === "android" ? primary : quiet}>
+              <a key="android" href={app.android} target="_blank" rel="noreferrer" aria-label={`${app.name} on Google Play`} className={platform === "android" ? primary : quiet}>
                 <GooglePlayLogo size={14} weight="fill" aria-hidden />
                 Google Play
               </a>
