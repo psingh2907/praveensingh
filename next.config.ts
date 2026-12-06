@@ -18,8 +18,11 @@ const nextConfig: NextConfig = {
         destination: "/Praveen_Singh_Senior_React_Native_Developer.pdf",
         permanent: true,
       },
-      // Browsers and some crawlers ask for /favicon.ico regardless of <link> tags.
-      { source: "/favicon.ico", destination: "/icon", permanent: true },
+      // The icons used to be generated at /icon and /apple-icon, and
+      // /favicon.ico redirected (permanently) to /icon. They are static files
+      // now; keep the old addresses working for browsers that cached them.
+      { source: "/icon", destination: "/icon2.png", permanent: true },
+      { source: "/apple-icon", destination: "/apple-icon.png", permanent: true },
       // Notes became the blog.
       { source: "/notes", destination: "/blog", permanent: true },
       { source: "/notes/:slug", destination: "/blog/:slug", permanent: true },

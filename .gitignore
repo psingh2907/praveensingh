@@ -45,3 +45,6 @@ next-env.d.ts
 
 # written by scripts/bareship-release.mjs before dev and build
 /src/generated
+
+# brand-assets.py virtualenv
+/.venv-brand
