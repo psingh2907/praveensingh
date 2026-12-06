@@ -15,11 +15,11 @@ import {
 import { Avatar } from "@/components/avatar";
 import { JsonLd } from "@/components/json-ld";
 import { PageShell } from "@/components/page-shell";
-import { site } from "@/content";
+import { projects, site } from "@/content";
 import { allPosts, findPost, formatDate, postBody, tagSlug } from "@/blog";
 import { ReadingProgress } from "@/blog/reading-progress";
 import { TableOfContents } from "@/blog/table-of-contents";
-import { absolute, breadcrumbs, faqPage, ids, pageMetadata } from "@/lib/seo";
+import { absolute, breadcrumbs, caseStudyPath, faqPage, ids, pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -76,6 +76,8 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   const related = posts
     .filter((p) => p.slug !== slug && p !== newer && p !== older && p.tags.some((t) => post.tags.includes(t)))
     .slice(0, 2);
+  // Case studies that list this post under "Read more", linked back from the footer.
+  const caseStudies = projects.filter((p) => p.posts?.includes(slug));
 
   return (
     <PageShell
@@ -177,6 +179,19 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         </div>
 
         <footer className="mt-14 max-w-[66ch] space-y-8">
+          {caseStudies.length > 0 && (
+            <p className="text-sm text-muted">
+              {caseStudies.length > 1 ? "Related case studies" : "Related case study"}:{" "}
+              {caseStudies.map((p, i) => (
+                <span key={p.slug}>
+                  {i > 0 && ", "}
+                  <Link href={caseStudyPath(p)} className="font-medium text-accent hover:underline">
+                    {p.name} case study
+                  </Link>
+                </span>
+              ))}
+            </p>
+          )}
           <ul aria-label="Tags" className="flex flex-wrap gap-2">
             {post.tags.map((tag) => (
               <li key={tag}>
@@ -196,7 +211,11 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
               <p className="font-semibold">Written by {site.name}</p>
               <p className="mt-1 text-sm leading-relaxed text-muted">
                 {site.role} in {site.location}, shipping Android and iOS apps for 5+ years. Open to senior React Native
-                roles and consulting.
+                roles and{" "}
+                <Link href="/hire" className="font-medium text-accent hover:underline">
+                  React Native consulting
+                </Link>
+                .
               </p>
             </div>
             <Link

@@ -28,7 +28,7 @@ export const person = {
   email: `mailto:${site.email}`,
   address: { "@type": "PostalAddress", addressLocality: city, addressRegion: "Uttar Pradesh", addressCountry: "IN" },
   // Ties this site to the same person on other sites (entity matching).
-  sameAs: [site.linkedin, site.github, site.devto],
+  sameAs: [site.linkedin, site.github, site.devto, site.npm],
   knowsAbout: [
     "React Native",
     "Mobile app development",

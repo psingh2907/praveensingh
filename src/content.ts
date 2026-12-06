@@ -27,6 +27,8 @@ export const site = {
   github: "https://github.com/psingh2907",
   linkedin: "https://www.linkedin.com/in/praveens2/",
   devto: "https://dev.to/praveensingh",
+  /** npm profile (publishes create-bareship); in Person sameAs. */
+  npm: "https://www.npmjs.com/~praveen.codeit",
   // Cal.com event types, shown in the Calendar window and on /hire.
   booking: [
     { minutes: 15, label: "15 min intro", url: "https://cal.com/praveen-singh-ilhdlp/15min" },
@@ -423,7 +425,14 @@ export const projects: Project[] = [
   },
   {
     slug: "bareship",
-    posts: ["introducing-bareship", "offline-first-react-native-data-layer"],
+    posts: [
+      "introducing-bareship",
+      "bareship-architecture-eslint-enforces",
+      "bareship-offline-write-queue",
+      "bareship-supply-chain-pnpm",
+      "bareship-offline-photo-uploads",
+      "offline-first-react-native-data-layer",
+    ],
     story: [
       {
         heading: "Why I built it",
