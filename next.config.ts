@@ -3,6 +3,19 @@ import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.1.4"],
+  async headers() {
+    return [
+      {
+        // Baseline hardening for every response. Vercel already sets HSTS.
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+    ];
+  },
   async rewrites() {
     return [
       // A plain-Markdown copy of each post (src/app/blog/[slug]/md). Plain
