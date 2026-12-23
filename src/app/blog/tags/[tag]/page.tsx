@@ -31,6 +31,8 @@ export async function generateMetadata({ params }: PageProps<"/blog/tags/[tag]">
     title: `${found.tag} posts`,
     description: summary(found.tag, found.posts.length),
     path: `/blog/tags/${tagSlug(found.tag)}`,
+    // A tag with one or two posts adds little to search; its links still count.
+    ...(found.posts.length < 3 && { robots: { index: false, follow: true } }),
   });
 }
 

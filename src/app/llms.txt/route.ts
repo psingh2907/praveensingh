@@ -42,7 +42,13 @@ export async function GET() {
           ]
         : [],
     ),
-    ...posts.flatMap((p) => (p.repo ? [`- [${new URL(p.repo).pathname.slice(1)}](${p.repo}): lab repo for "${p.title}"`] : [])),
+    // One line per lab repo, naming every post it backs. Projects' own repos are listed above.
+    ...[...new Set(posts.flatMap((p) => p.repo ?? []))]
+      .filter((repo) => !projects.some((p) => p.openSource?.repo === repo))
+      .map((repo) => {
+        const titles = posts.filter((p) => p.repo === repo).map((p) => `"${p.title}"`);
+        return `- [${new URL(repo).pathname.slice(1)}](${repo}): lab repo for ${titles.join(", ")}`;
+      }),
     "",
     "## Blog",
     "",

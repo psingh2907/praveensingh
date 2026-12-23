@@ -44,12 +44,12 @@ export const site = {
     "Praveen Singh is a Senior React Native Engineer with 5+ years shipping iOS and Android apps for upGrad, Delightree and Reevo, and the author of Bareship.",
   // "Developer" is how most people search for the role, so the page title
   // and search snippets use it; the rest of the site says "Engineer".
-  searchTitle: "Praveen Singh, Senior React Native Developer (iOS and Android)",
+  searchTitle: "Praveen Singh, Senior React Native Developer (iOS & Android)",
   // Google Analytics 4 Measurement ID (see src/components/analytics.tsx).
   // Not a secret: it's in every page's requests.
   gaId: "G-7DSJS5TTGJ",
   // Bump when the content changes; the sitemap reports it to search engines.
-  updated: "2026-11-20",
+  updated: "2026-12-23",
 };
 
 // Shown in the hero phone's Dynamic Island and the desktop notification.
@@ -453,7 +453,7 @@ export const projects: Project[] = [
     domain: "Open source",
     summary:
       "My open-source React Native template, on npm and as a GitHub template. Bare and offline first: queued writes survive a restart, Firebase is optional, and the architecture rules fail the build when they're broken.",
-    searchTitle: "Bareship: an open-source React Native template",
+    searchTitle: "Bareship: open-source React Native template",
     searchDescription:
       "Bareship is Praveen Singh's open-source bare React Native template: an offline write queue, optional Firebase, fastlane releases and rules for AI agents.",
     challenge:
